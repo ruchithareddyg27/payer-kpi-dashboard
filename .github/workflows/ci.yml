@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Generate data, dbt build (models + data tests), render dashboard
+        run: payer-kpi all
+      - name: Published dashboard matches the models
+        run: git diff --exit-code docs/index.html
+      - name: End-to-end tests
+        run: pytest -v
