@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "payer-kpi"
+version = "1.0.0"
+description = "Health plan KPI dashboard: dbt + DuckDB star schema and KPI marts, published as a static dashboard."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ruchitha Reddy" }]
+dependencies = ["dbt-duckdb>=1.9", "duckdb>=1.1", "pyarrow>=15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+payer-kpi = "payer_kpi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["pytests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/payer_kpi/dashboard.py" = ["E501"]   # embedded HTML/JS template

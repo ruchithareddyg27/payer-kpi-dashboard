@@ -1,0 +1,7 @@
+payer_kpi:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('PAYER_KPI_DB', 'target/payer_kpi.duckdb') }}"
+      threads: 4
