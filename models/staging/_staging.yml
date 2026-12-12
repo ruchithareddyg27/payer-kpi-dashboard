@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: stg_members
+    columns:
+      - name: member_id
+        data_tests: [unique, not_null]
+
+  - name: stg_eligibility
+    columns:
+      - name: member_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: plan_code
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['HMO-GOLD', 'PPO-SILVER', 'EPO-BRONZE', 'MCR-ADV']
+
+  - name: stg_providers
+    columns:
+      - name: npi
+        data_tests: [unique, not_null]
+
+  - name: stg_claims
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: member_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_members')
+                field: member_id
+      - name: npi
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_providers')
+                field: npi
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['paid', 'denied', 'pending']
+
+  - name: stg_claim_lines
+    columns:
+      - name: claim_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_claims')
+                field: claim_id
